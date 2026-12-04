@@ -27,12 +27,15 @@ def create_app():
 
     return app
 
+# Module-level WSGI object so `gunicorn app:app` can find it directly,
+# without needing gunicorn's --factory flag.
+app = create_app()
+
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(AdminUser, int(user_id))
 
 if __name__ == "__main__":
-    app = create_app()
     print("3 MOC System Running on http://127.0.0.1:5000")
     print("Admin portal: http://127.0.0.1:5000/admin")
     # debug=True must never run in production (Render sets FLASK_ENV/PORT,
