@@ -27,6 +27,10 @@ class Config:
         "sqlite:///" + os.path.join(BASE_DIR, "instance", "3moc.db")
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 240,
+    }
 
     # Session cookie hardening
     SESSION_COOKIE_SECURE = os.environ.get("FLASK_ENV") != "development"
